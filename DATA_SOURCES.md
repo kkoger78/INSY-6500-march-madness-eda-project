@@ -8,9 +8,9 @@ This document describes the datasets used in our NCAA Men's March Madness Explor
 
 **Project repository:** https://github.com/kkoger78/INSY-6500-march-madness-eda-project
 
-Our research examines historical NCAA tournament outcomes, team performance statistics, tournament seeding, upsets, and statistical relationships associated with advancing through the NCAA tournament.
+Our research examines historical NCAA tournament outcomes, team performance statistics, tournament seeding, upsets, and statistical relationships associated with advancing through the tournament.
 
-We use multiple datasets to combine team-level basketball statistics with historical NCAA game results.
+We combine team-level basketball statistics with historical NCAA game results to conduct exploratory analysis and evaluate statistical models.
 
 The project currently contains **11 shared CSV datasets** maintained in our private GitHub repository.
 
@@ -18,7 +18,7 @@ This document records:
 
 - Dataset sources and purposes.
 - Available records and variables.
-- How the datasets are used in the analysis.
+- How datasets are used in the analysis.
 - Data preparation and integration considerations.
 - Known limitations and assumptions.
 - Reproducibility and collaboration practices.
@@ -33,7 +33,7 @@ This document records:
 
 **Platform:** Kaggle
 
-**Source URL:** Exact original dataset page to be confirmed.
+**Reported source:** [March Machine Learning Mania 2026](https://www.kaggle.com/competitions/march-machine-learning-mania-2026)
 
 **Project version:** `March_Madness_Data_Clean_Selected_Data_Points.csv`
 
@@ -45,9 +45,11 @@ This document records:
 
 This dataset contains historical college basketball team-season information, including offensive and defensive performance rankings, shooting statistics, turnover rankings, team characteristics, conference affiliations, tournament seeding, and postseason-related information.
 
-The original dataset includes substantially more variables than the 41 selected for our project.
+The original dataset contains substantially more variables than the 41 selected for our project.
 
 We created a reduced dataset containing variables relevant to our research questions.
+
+The dataset was obtained from Kaggle as part of our March Madness project data collection. The project team identifies March Machine Learning Mania 2026 as its source; the precise provenance of the additional team-level statistics within the Kaggle materials has not been independently verified.
 
 #### Selected Variables
 
@@ -68,7 +70,7 @@ Our project includes variables such as:
 
 #### Purpose
 
-This dataset provides the team-level statistical characteristics needed to explore differences between tournament winners and losers.
+This dataset provides team-level statistical characteristics needed to explore differences between tournament winners and losers.
 
 It supports analyses involving:
 
@@ -91,9 +93,7 @@ These pre-tournament columns were not included among the selected 41 variables u
 
 Their presence provides an opportunity for future work examining the impact of statistical measurement timing.
 
-The current analysis does not assume that all selected statistical rankings were recorded before tournament games.
-
----
+The current analysis does not assume that all selected rankings were recorded before tournament games.
 
 ### Source B — Kaggle: March Machine Learning Mania 2026
 
@@ -103,19 +103,27 @@ The current analysis does not assume that all selected statistical rankings were
 
 **Source:** https://www.kaggle.com/competitions/march-machine-learning-mania-2026
 
-**Competition organizers:** Jeff Sonas, Martyna Plomecka, Yao Yan, and Addison Howard.
-
 The competition provides historical NCAA men's and women's basketball game data for statistical analysis and prediction.
 
 Our project uses the men's basketball files.
 
-The file names in our repository correspond to those distributed through this competition. The exact source download version should be recorded if necessary for future reproducibility.
+The NCAA tournament and regular-season CSV filenames in our repository correspond to those distributed through the competition.
 
 #### Purpose
 
 These datasets supply historical game outcomes, tournament seeds, team identifiers, and additional basketball information.
 
 We use them to construct and validate game-level analyses, identify winning teams, compare opponents, and examine tournament outcomes.
+
+#### Source Relationship
+
+Both the original team-level basketball statistics and the NCAA competition files were identified by the project team as originating from the same Kaggle source.
+
+They are documented separately because they contain different types of information and serve different analytical purposes.
+
+The basketball statistics dataset supplies team-season rankings and characteristics.
+
+The NCAA competition files supply game results, bracket information, identifiers, and other historical records.
 
 ---
 
@@ -139,7 +147,7 @@ The following files are currently stored in the project repository.
 
 **Total shared CSV files: 11**
 
-The record counts above reflect the project files verified in Google Colab. They are not intended as permanent record counts for every future Kaggle release.
+The record counts reflect the project files verified in Google Colab. They are not intended as permanent record counts for future Kaggle releases.
 
 ### Dataset Availability
 
@@ -147,7 +155,7 @@ All 11 files are already available in the shared GitHub repository.
 
 Both collaborators use the same source files.
 
-Do not upload additional copies of these datasets for individual analysis notebooks.
+**Do not upload additional copies of these datasets for individual analysis notebooks.**
 
 ---
 
@@ -176,7 +184,7 @@ These files contain historical NCAA tournament game outcomes.
 
 The compact results contain core game information, including winning and losing teams and scores.
 
-The detailed results provide additional statistical measurements from games for which detailed data are available.
+The detailed results provide additional statistical measurements for games where detailed data are available.
 
 They support outcome labeling, opponent comparisons, historical upset analysis, and model evaluation.
 
@@ -413,7 +421,7 @@ The Colab setup places downloaded CSV files in:
 
 Analysis notebooks can use:
 
-```python id="a2vxg7"
+```python
 from pathlib import Path
 
 project_folder = Path.cwd()
@@ -496,31 +504,38 @@ These limitations should be considered when interpreting findings across tournam
 
 ## 12. Data Source References
 
-### NCAA Tournament and Regular-Season Data
+### Kaggle — March Machine Learning Mania 2026
 
-**Kaggle — March Machine Learning Mania 2026**
+**Source:** https://www.kaggle.com/competitions/march-machine-learning-mania-2026
 
-https://www.kaggle.com/competitions/march-machine-learning-mania-2026
+The project team identified this Kaggle competition as the source of the data collected for the project.
 
-Suggested citation:
+The NCAA tournament and regular-season files correspond to the competition's historical basketball datasets.
 
-Sonas, J., Plomecka, M., Yan, Y., & Howard, A. (2026). *March Machine Learning Mania 2026*. Kaggle.
+**Files used:**
+
+- `MNCAATourneyCompactResults.csv`
+- `MNCAATourneyDetailedResults.csv`
+- `MNCAATourneySeedRoundSlots.csv`
+- `MNCAATourneySeeds.csv`
+- `MNCAATourneySlots.csv`
+- `MRegularSeasonCompactResults.csv`
+- `MRegularSeasonDetailedResults.csv`
+- `MTeamConferences.csv`
+- `MTeamSpellings.csv`
+- `MTeams.csv`
 
 ### Team-Level Basketball Statistics
 
-**Kaggle — Original March Madness Basketball Statistics Dataset**
+**Reported source:** Kaggle — March Machine Learning Mania 2026
 
-Exact original Kaggle dataset page: **To be confirmed.**
+**Original downloaded file:** `March Madness Data.csv`
 
-Original downloaded file:
+**Project-selected version:** `March_Madness_Data_Clean_Selected_Data_Points.csv`
 
-`March Madness Data.csv`
+The selected file was created from the original basketball statistics dataset by retaining 41 variables relevant to our analysis.
 
-Project-selected version:
-
-`March_Madness_Data_Clean_Selected_Data_Points.csv`
-
-This reference should be completed when the original Kaggle dataset URL and publisher are verified.
+Although the project team identifies the same Kaggle source for both sets of files, the exact origin of the additional team-level ranking data within the original Kaggle materials has not been independently established.
 
 ### Project Analysis
 
@@ -534,7 +549,7 @@ This document should be updated when:
 
 - A new dataset is added.
 - An existing dataset is corrected or replaced.
-- The provenance of a dataset is confirmed.
+- The provenance of a dataset is confirmed or clarified.
 - A new measurement limitation is identified.
 - Major changes are made to the project's analytical methods.
 
@@ -549,6 +564,8 @@ The purpose of this file is to maintain a single reference describing the shared
 Our March Madness EDA project combines historical NCAA tournament results, regular-season game information, tournament seeding, and team-level basketball performance rankings.
 
 The project currently uses **11 shared CSV datasets** stored in a private GitHub repository.
+
+The project team reports obtaining the datasets from Kaggle's March Machine Learning Mania 2026 materials.
 
 Each tournament round is analyzed in a separate Jupyter notebook, with all notebooks referencing the same shared source data.
 
