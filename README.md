@@ -25,9 +25,11 @@ We use two platforms:
 
 We do not need to install Python or Git on our computers.
 
-**Our workflow is: GitHub → Google Colab → Analyze → Save/Commit to GitHub.**
+**Our workflow is: GitHub → Google Colab → Analyze → Verify → Clear generated outputs → Save/Commit to GitHub.**
 
 Changes made in Colab are not automatically synchronized to GitHub. We must save and commit notebook changes back to the shared repository.
+
+**Current setup:** The First Round notebook has been tested from a fresh Colab session and its saved cell outputs were cleared before committing. The repository also contains `DATA_SOURCES.md` (dataset descriptions and methodological limitations) and `ruff.toml` (shared Python formatting preferences).
 
 ---
 
@@ -61,7 +63,7 @@ We will maintain **one Jupyter notebook for each tournament round**.
 
 These are planned filenames. Notebooks will be created as we begin each new round.
 
-The first-round notebook is already completed and serves as our reference for future notebooks.
+The first-round notebook is already completed, runs successfully in a fresh Colab session, and serves as our reference for future notebooks. Its generated charts and tables are intentionally **not saved in the GitHub notebook**; running the code in Colab recreates them.
 
 ### Why We Use Separate Notebooks
 
@@ -93,7 +95,7 @@ When continuing an existing analysis, open and update its original notebook rath
 
 # 2. Existing Shared Datasets
 
-The repository already contains 11 CSV datasets.
+The repository already contains 11 CSV datasets. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for their descriptions, historical coverage, attribution notes, cleaning assumptions, and model limitations.
 
 ### Current Dataset Inventory
 
@@ -357,7 +359,9 @@ Before beginning a separate analysis, A.J. should verify that the existing First
 4. Allow the notebook to execute.
 5. Review the output.
 
-The notebook should successfully complete its data loading, cleaning, exploratory analysis, and predictive modeling sections.
+The notebook should successfully complete its data loading, cleaning, exploratory analysis, and modeling sections.
+
+**Expected GitHub display:** The committed notebook shows Python code and Markdown without precomputed charts or tables. This is intentional. When the notebook runs in Colab, its code generates the results again.
 
 The main dataset should load with:
 
@@ -441,7 +445,8 @@ For example, suppose Kedrian wants to update:
 2. Make the necessary changes.
 3. Run the updated code cells.
 4. Verify the results.
-5. Select **File → Save**.
+5. **Clear generated cell outputs** before committing: in Colab, use **Edit → Clear all outputs** (the menu label may vary). This does not remove code, Markdown, or chart-generating code.
+6. Select **File → Save**.
 
 For a notebook opened from GitHub, Colab may display a GitHub save dialog. If it does not, use the available GitHub save option, which may be labeled **Save a copy in GitHub**.
 
@@ -497,7 +502,7 @@ For example:
 
 `Add Second Round analysis notebook`
 
-7. Leave notebook outputs excluded if the save dialog provides that option, unless outputs are required.
+7. Clear generated outputs before saving, or exclude outputs if the save dialog provides that option.
 8. Click **OK**.
 
 This creates the new notebook in GitHub.
@@ -848,12 +853,13 @@ This preserves our work and provides a clear record of how the analysis develope
 
 1. Run the relevant notebook cells.
 2. Verify results.
-3. Save the notebook back to GitHub.
-4. Confirm the repository and branch are correct.
-5. Confirm the notebook filename is correct.
-6. Enter a descriptive commit message.
-7. Complete the commit.
-8. Verify that the update appears on GitHub.
+3. Clear unnecessary generated outputs, preserving all code and Markdown.
+4. Save the notebook back to GitHub.
+5. Confirm the repository and branch are correct.
+6. Confirm the notebook filename is correct.
+7. Enter a descriptive commit message.
+8. Complete the commit.
+9. Verify that the update appears on GitHub.
 
 **Remember:** Changes are shared through GitHub commits, not automatically as code is typed in Colab.
 
@@ -943,7 +949,140 @@ Avoid overwriting the repository's latest version with an older Colab session.
 
 ---
 
-# 18. Final Project Checklist
+# 18. Notebook Quality, Saved Outputs, and Ruff Configuration
+
+Our professor recommends avoiding unnecessary Jupyter notebook output in Git commits and using consistent Python formatting. We use a Colab-friendly workflow because both collaborators work primarily in their browsers.
+
+## 18.1 — Why We Remove Saved Outputs
+
+Jupyter `.ipynb` files can store code, Markdown, printed tables, plots, execution counts, and metadata. Saving generated output to GitHub can unnecessarily increase notebook size and cause confusing diffs between collaborators.
+
+The **completed First Round notebook has already had its generated cell outputs cleared and committed**. Its Python code, Markdown, and chart-generating code remain intact.
+
+For every future round:
+
+1. Develop and run the notebook normally in Colab; review the resulting figures and tables.
+2. Confirm the notebook executes without errors.
+3. Before committing to GitHub, select **Edit → Clear all outputs** (or Colab's equivalent).
+4. Confirm that code and Markdown remain in place.
+5. Save/commit to GitHub using the exact intended notebook filename.
+6. Verify that GitHub shows the code and Markdown without unnecessarily stored generated charts.
+
+**Never delete the code that generates the charts.** Output removal only affects saved results, which can be regenerated in a new Colab session.
+
+The professor's optional `nbstripout` Git filter can automate this in a conventional local Git environment. Our browser-based Colab-to-GitHub workflow does not automatically apply that local filter, so we clear outputs intentionally before each commit.
+
+## 18.2 — Shared Python Formatting Configuration
+
+We have already created and committed **one shared configuration file**, `ruff.toml`, in the root of the GitHub repository. Do **not** create a duplicate file for each notebook or collaborator.
+
+The contents of `ruff.toml` are:
+
+```toml
+line-length = 100
+indent-width = 4
+
+[format]
+quote-style = "double"
+indent-style = "space"
+```
+
+The settings establish these preferences:
+
+| Setting | Standard |
+|---|---|
+| Preferred maximum line length | 100 characters |
+| Indentation | 4 spaces |
+| Quotation marks | Double quotes |
+| Indentation character | Spaces |
+
+The configuration itself **does not reformat anything**. Ruff must be installed and run on notebook or Python files when formatting is desired.
+
+## 18.3 — How to Create or Update `ruff.toml` on GitHub
+
+**The file already exists in this project. These steps are for reference, not a request to create it again.**
+
+To create the file in a new repository:
+
+1. Open the repository's **Code** tab.
+2. Choose **Add file → Create new file**.
+3. Enter the exact filename `ruff.toml` at the repository root.
+4. Paste the TOML configuration shown above.
+5. Select **Commit changes** and enter a descriptive message such as `Add shared Ruff formatting configuration`.
+6. Commit to the agreed branch.
+
+To change the current project's configuration:
+
+1. Open the existing `ruff.toml` file in GitHub.
+2. Select the pencil/edit icon.
+3. Make agreed-upon edits; **do not create a second `ruff.toml`**.
+4. Commit with a descriptive message and notify the other collaborator.
+
+## 18.4 — Applying Ruff When Needed
+
+For future notebooks, keep code consistent with `ruff.toml` as you write it. We are **not automatically reformatting the already-completed First Round notebook**, since that could produce a large, unnecessary commit.
+
+Ruff can be installed in a Colab runtime with:
+
+```python
+%pip install -q ruff
+```
+
+Ruff only reads `ruff.toml` if the config file is available in its environment (or is explicitly passed to Ruff). Opening a notebook from GitHub in Colab **does not automatically download** `ruff.toml` or the notebook itself into `/content`.
+
+If you want to format a notebook programmatically in Colab, first make sure **both** the notebook file and the repository's `ruff.toml` are present in the Colab filesystem. Then, from the folder containing them, run:
+
+```python
+!ruff format --check Second_Round_Analysis.ipynb
+```
+
+`--check` only reports formatting differences; it does not edit the notebook. If you intentionally want to change the file, `ruff format Second_Round_Analysis.ipynb` formats **that filesystem copy**; you must still review and commit the revised file to GitHub. Formatting a downloaded file does not automatically modify the live notebook open in Colab or update GitHub.
+
+**For our current browser-based workflow:** Treat Ruff as an optional quality check for future notebooks, not a required extra step before every Colab save. The shared config establishes our standards, and the most important safeguards remain clean-runtime execution, clearing outputs, consistent filenames, and coordinating notebook ownership.
+
+---
+
+# 19. Course Requirements, Data Documentation, and Project Deliverables
+
+The professor's final-project instructions emphasize question-driven exploratory analysis, documented cleaning and validation, clear findings, and a coherent GitHub submission. The team should be able to explain its implementation and justify its decisions.
+
+## 19.1 — Analytical Standards
+
+Each tournament-round notebook should document the questions investigated, data used, quality checks, cleaning decisions, statistical and visual comparisons, modeling where appropriate, limitations, and conclusions. The project is exploratory; a prediction model must not be presented as proven prospective forecasting unless its predictor timing has been verified.
+
+**Current Round 1 limitation:** Some team rankings may contain postseason information. Accordingly, the reported historical model accuracy (approximately **77.95%**) is **retrospective classification performance**, not verified pre-tournament forecasting accuracy. The existing analysis is being retained and this limitation has been documented. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for details.
+
+## 19.2 — Data Source Documentation
+
+The repository includes [`DATA_SOURCES.md`](DATA_SOURCES.md), which documents the 11 shared CSV files, reported Kaggle provenance, validation and joining considerations, missing-data limitations, and potential time-based leakage. Update that **existing file** if a source is clarified or a genuinely new dataset is added; do not create competing data-source documents.
+
+## 19.3 — Final Deliverables
+
+The project instructions call for a dedicated GitHub repository and the analysis notebooks, appropriate shareable data, and supporting documentation. **Graduate students** are additionally instructed to create an interactive Streamlit dashboard and a **5–10-minute prerecorded presentation** focused on findings; peer feedback is also part of the presentation activity.
+
+Keep the submission requirements from the course site as the authoritative source if updated.
+
+**Delivery checklist:**
+
+- [x] Dedicated project repository.
+- [x] Existing shareable CSV datasets uploaded once.
+- [x] First Round notebook created and clean-runtime tested.
+- [x] First Round generated outputs cleared in GitHub.
+- [x] Repository README with Colab/GitHub collaboration instructions.
+- [x] `DATA_SOURCES.md` added with methodological limitations.
+- [x] `ruff.toml` committed with shared formatting preferences.
+- [ ] A.J. confirms access and can run the notebook using his own Colab secret.
+- [ ] Remaining agreed-upon tournament-round analyses completed.
+- [ ] All final notebooks verified from clean Colab sessions and committed without unnecessary output.
+- [ ] Interactive Streamlit dashboard and its source code added, if required for the team's graduate-level submission.
+- [ ] 5–10-minute prerecorded presentation prepared, if required for the team's graduate-level submission.
+- [ ] Any required peer presentation feedback completed.
+- [ ] Final findings and limitations reviewed together; final integration notebook created only if useful or required.
+- [ ] Final GitHub repository URL submitted as instructed by the professor.
+
+---
+
+# 20. Final Project Checklist
 
 Before submitting the project, we should verify the following:
 
@@ -955,14 +1094,16 @@ Before submitting the project, we should verify the following:
 - [ ] Data cleaning and analytical methods are documented.
 - [ ] Statistical results and visualizations have been reviewed.
 - [ ] Predictive models are evaluated appropriately.
-- [ ] Important assumptions and limitations are documented.
+- [x] Initial Round 1 assumptions and potential data leakage are documented in the notebook and `DATA_SOURCES.md`.
+- [ ] Remaining rounds have documented assumptions and limitations.
 - [ ] The final report incorporates findings from the completed analyses.
 - [ ] A combined notebook has been created if needed.
 - [ ] The repository contains the final approved project files.
+- [ ] Graduate-level dashboard, presentation, and presentation-feedback requirements are completed, if applicable.
 
 ---
 
-# 19. Quick Reference Guide
+# 21. Quick Reference Guide
 
 | Task | Where to Do It |
 |---|---|
@@ -979,6 +1120,9 @@ Before submitting the project, we should verify the following:
 | Review collaborator changes | GitHub |
 | Combine round findings | Final report or optional integration notebook |
 | Review project instructions | `README.md` |
+| Review source data and analytical limitations | `DATA_SOURCES.md` |
+| Review shared Python formatting rules | `ruff.toml` |
+| Check notebook formatting (optional) | Ruff with the checked-out config and notebook file |
 
 ## Important Links
 
@@ -1011,3 +1155,5 @@ Both collaborators can work independently on different analyses while maintainin
 At the end, we will review the findings across all tournament rounds and combine the relevant work into a final report or integrated notebook if necessary.
 
 **Our goal is an organized, reproducible, collaborative March Madness analysis without duplicated datasets, conflicting notebooks, or lost work.**
+
+The shared `ruff.toml` and `DATA_SOURCES.md` already exist. Review and update these files in place; do not create duplicates.
